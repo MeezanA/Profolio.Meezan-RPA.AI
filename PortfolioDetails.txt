@@ -1,3 +1,22 @@
 Google Form - https://docs.google.com/forms/d/e/1FAIpQLSeNzfv130A83TNVqzs47EeJiEpx85W4rXbuvpxprJJC_Xk4Lw/viewform
 Google Sheet - https://docs.google.com/spreadsheets/d/16gHQlQ2kLHji4XJWnuNQhQcRYZ1pQDPW9AA4IlBxKxQ/edit?resourcekey=&gid=6141455#gid=6141455
 
+
+App Script:
+function doGet() {
+  const ss = SpreadsheetApp.openById(FormApp.getActiveForm().getDestinationId());
+  const sheet = ss.getSheets().find(s => s.getSheetId() === 6141455);
+  const [head, ...rows] = sheet.getDataRange().getDisplayValues();
+  const col = re => head.findIndex(h => re.test(h));
+  const ok = head.findIndex(h => h.trim().toLowerCase() === 'approved');
+  const cols = [col(/your name/i), col(/linkedin/i), col(/recommendation details/i),
+    col(/Email/i)];
+  const csv = [['Name', 'LinkedIn', 'Recommendation', 'Email']]
+    .concat(rows.filter(r => ok >= 0 && r[ok].trim().toLowerCase() === 'yes')
+      .map(r => cols.map(i => r[i] || '')))
+    .map(r => r.map(v => '"' + v.replace(/"/g, '""') + '"').join(','))
+    .join('\n');
+  return ContentService.createTextOutput(csv);
+}
+
+
