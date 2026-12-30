@@ -14,48 +14,70 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin-bottom:1rem}
+h2{font-size:1.8rem;margin-bottom:1.25rem}
+p{color:var(--mute)}
 a{color:var(--go)}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:1.5rem;justify-content:center;padding:.8rem}
+ul{padding-left:1.1rem}
+
+/* Top bar */
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:center;padding:.8rem;background:var(--bg);border-bottom:1px solid var(--line)}
 nav a{text-decoration:none;font-weight:500}
+.brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;color:var(--ink)}
+.brand img,.brand span{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.brand span{display:grid;place-items:center;background:var(--go);color:var(--bg);font-size:.85rem}
+.bot{display:flex;align-items:center;gap:.4rem;margin-right:auto;background:none;border:0;color:var(--go);font:800 1rem "Bricolage Grotesque",sans-serif;cursor:pointer}
+.eyes{transform-origin:20px 18px;animation:blink 4s infinite}
+.bot:hover svg{animation:wiggle .6s}
+.bot.hi svg{animation:spin .8s ease-in-out}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}75%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.eyes,.bot svg{animation:none!important}}
+
+/* Page and sections */
 main{max-width:46rem;margin:auto;padding:0 1.25rem 0 3.5rem;position:relative}
 #track,#fill{position:absolute;left:1.4rem;top:0;width:3px;background:var(--line)}
 #track{height:100%}
 #fill{height:0;background:var(--go)}
-section{padding:4rem 0;position:relative;scroll-margin-top:3rem}
+section{position:relative;padding:4rem 0;scroll-margin-top:6rem}
 section::before{content:"";position:absolute;left:-2.55rem;top:4.4rem;width:16px;height:16px;transform:rotate(45deg);background:var(--bg);border:3px solid var(--line)}
 section.on::before{background:var(--go);border-color:var(--go)}
-h1{font-size:clamp(2.4rem,8vw,4rem);margin-bottom:1rem}
-h2{font-size:1.8rem;margin-bottom:1.25rem}
-p{color:var(--mute)}
 .step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.25rem;margin-bottom:1rem}
-.step strong{color:var(--go);display:block;font-size:1.3rem}
-ul{padding-left:1.1rem}
-.btn{display:inline-block;margin-top:1.5rem;background:var(--go);color:var(--bg);padding:.7rem 1.3rem;border-radius:6px;text-decoration:none;font-weight:500}
-.copyright{text-align:center;padding:1.5rem;border-top:1px solid var(--line);font-size:.9rem}
-.certs{list-style:none;padding:0}
-.certs a{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;margin-bottom:.75rem;text-decoration:none}
-.certs img{width:56px;height:56px;object-fit:contain;flex:none}
-nav{flex-wrap:wrap;align-items:center}
-.brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;color:var(--ink)}
-.brand img,.brand span{width:36px;height:36px;border-radius:50%;object-fit:cover}
-.brand span{display:grid;place-items:center;background:var(--go);color:var(--bg);font-size:.85rem}
-section{scroll-margin-top:6rem}
+.step strong{display:block;color:var(--go);font-size:1.3rem}
+blockquote{border-left:4px solid var(--go);background:var(--card);padding:1.25rem;margin-bottom:1.5rem;font-size:1.15rem}
+cite{display:block;margin-top:.6rem;font-size:.9rem;color:var(--mute)}
 .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .chips li{border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;font-size:.9rem}
 .chips i,.icons{color:var(--go)}
 .icons{display:flex;gap:.9rem;font-size:1.4rem;margin-bottom:.6rem}
-.btn{margin-right:.5rem}
-blockquote{border-left:4px solid var(--go);background:var(--card);padding:1.25rem;margin-bottom:1.5rem;font-size:1.15rem}
-cite{display:block;margin-top:.6rem;font-size:.9rem;color:var(--mute)}
-.bot{display:flex;align-items:center;gap:.4rem;margin-right:auto;background:none;border:0;color:var(--go);font:800 1rem "Bricolage Grotesque",sans-serif;cursor:pointer}
-.eyes{transform-origin:20px 18px;animation:blink 4s infinite}
-.bot:hover svg,.bot.hi svg{animation:wiggle .6s}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes wiggle{25%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}75%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.eyes,.bot svg{animation:none!important}}
-.bot.hi svg{animation:spin .8s ease-in-out}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.bot.hi svg{animation:none}}
+.certs{list-style:none;padding:0}
+.certs a{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;margin-bottom:.75rem;text-decoration:none}
+.certs img{width:56px;height:56px;object-fit:contain;flex:none}
+.btn{display:inline-block;margin:1.5rem .5rem 0 0;padding:.7rem 1.3rem;border-radius:6px;background:var(--go);color:var(--bg);text-decoration:none;font-weight:500}
+.copyright{text-align:center;padding:1.5rem;border-top:1px solid var(--line);font-size:.9rem}
+
+/* Recommendations */
+#recs{border:1px solid var(--line);border-radius:8px;padding:.75rem;max-height:32rem;overflow-y:auto;overflow-wrap:anywhere;background:var(--bg);font-size:.95rem}
+#recs h2{font-size:1rem;margin-bottom:.5rem}
+#recList .step{padding:.6rem;margin-bottom:.5rem;border-left:5px solid var(--go)}
+#recList .step p{margin:0 0 .6rem}
+#recList .latest{border:2px solid var(--go);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 20%,transparent)}
+.latest>b{display:block;color:var(--go);margin-bottom:.6rem;font-size:.85rem}
+.who{display:flex;gap:.75rem;align-items:center;margin-bottom:.6rem}
+.who img,.who span{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.who span{display:grid;place-items:center;background:var(--go);color:var(--bg)}
+.who cite{margin:0}
+
+/* LinkedIn link size */
+.li{display:flex;align-items:center;gap:.4rem;font-weight:500;font-size:.8rem}
+.li i{font-size:.95rem}
+
+/* Recommendation box on wide screens */
+@media (min-width:1200px){
+  #recs{position:fixed;left:1rem;top:5rem;width:22rem;height:calc(100vh - 6rem);max-height:none}
+  main{margin-left:max(24rem,calc(50% - 23rem));margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -123,7 +145,12 @@ cite{display:block;margin-top:.6rem;font-size:.9rem;color:var(--mute)}
 <a class="btn" href="mailto:meezana85@outlook.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a>
 <a class="btn" href="https://linkedin.com/in/ahmadme786" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
 <a class="btn" href="tel:+917071249791"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</a>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeNzfv130A83TNVqzs47EeJiEpx85W4rXbuvpxprJJC_Xk4Lw/viewform" target="_blank" rel="noopener"><i class="fa-solid fa-star" aria-hidden="true"></i> Recommend me</a>
 </section>
+<aside id="recs">
+<h2>Recommendations</h2>
+<div id="recList"><p>No recommendations to show yet.</p></div>
+</aside>
 </main>
 <p class="copyright">Copyright © <script>document.write(new Date().getFullYear())</script> Meezan Ahmad. All Rights Reserved.</p>
 <script>
@@ -137,6 +164,43 @@ function update(){
 addEventListener('scroll',update,{passive:true});
 addEventListener('resize',update);
 update();
+</script>
+<script>
+// Paste the published CSV link of your "Public" tab between the quotes.
+const CSV_URL='https://script.google.com/macros/s/AKfycbye9njn2weZ3Z1JTPUIf1OHuNu94gasNJ6BcOba9vPrBPVrOoCzTrjSw-HJ_YmhMPE07Q/exec';
+// Public tab columns, in order: Name, Role, Recommendation, Photo link (optional)
+function avatar(name,url){
+  const initials=document.createElement('span');
+  initials.textContent=name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  if(!/^https:\/\//.test(url||''))return initials;
+  const img=document.createElement('img'),id=url.match(/drive\.google\.com\/.*?(?:id=|\/d\/)([\w-]+)/);
+  img.alt='';img.onerror=()=>img.replaceWith(initials);
+  img.src=id?'https://drive.google.com/thumbnail?id='+id[1]+'&sz=w200':url;
+  return img;
+}
+function parseCSV(t){
+  const rows=[[]];let v='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c!=='"')v+=c;else if(t[i+1]==='"'){v+='"';i++}else q=false}
+    else if(c==='"')q=true;
+    else if(c===','){rows.at(-1).push(v);v=''}
+    else if(c==='\n'){rows.at(-1).push(v);v='';rows.push([])}
+    else if(c!=='\r')v+=c}
+  rows.at(-1).push(v);return rows;
+}
+if(CSV_URL)fetch(CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  const rows=parseCSV(t).slice(1).filter(r=>r[0]&&r[2]);
+  if(!rows.length)return;
+  const box=document.getElementById('recList');box.textContent='';
+  rows.reverse().forEach(([name,role,text,photo],n)=>{
+    const d=document.createElement('div'),w=document.createElement('div');
+    d.className=n?'step':'step latest';if(!n){const tag=document.createElement('b');tag.textContent='★ Latest recommendation';d.append(tag)}w.className='who';
+    const p=document.createElement('p'),c=document.createElement('cite');
+    p.textContent=text;c.textContent=role?name+', '+role:name;
+    w.append(avatar(name,photo),c);d.append(w,p);box.append(d);
+  });
+  update();
+}).catch(()=>{});
 </script>
 </body>
 </html>
